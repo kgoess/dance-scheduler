@@ -1615,12 +1615,14 @@ get '/series/' => sub {
 
     my $dbh = get_dbh;
     my @events = $dbh->resultset('Event')->search({
-        is_deleted => 0,
-        style_id => { '!=' => undef },
+        'me.is_deleted' => 0,
         start_date => { '>=' => '2026-01-01' },
+        'style.style_id' => { '!=' => undef },
+        'style.name' => { -not_in => [qw/SPECIAL CAMP WEEKEND/] }
     }, {
-        join => ['event_styles_maps'],
+        prefetch => [{'event_styles_maps' => 'style'}, 'series'],
         distinct => 'style_id',
+        order_by => ['CASE style.name WHEN "ENGLISH" THEN 1 WHEN "CONTRA" THEN 2 ELSE 3 END','style.name'],
     })->all;
     #TODO: We need to add the series table into this query, so that the nested
     # for loops in the tt can work
