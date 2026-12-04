@@ -1614,10 +1614,13 @@ get '/series/' => sub {
     my $data = {};
 
     my $dbh = get_dbh;
-    my @styles = $dbh->resultset('Style')->search({
+    my @events = $dbh->resultset('Event')->search({
         is_deleted => 0,
+        style_id => { '!=' => undef },
+        start_date => { '>=' => '2026-01-01' },
     }, {
-        order_by => ['name']
+        join => ['event_styles_maps'],
+        distinct => 'style_id',
     })->all;
     #TODO: We need to add the series table into this query, so that the nested
     # for loops in the tt can work
@@ -1625,15 +1628,23 @@ get '/series/' => sub {
     # We want to promote the core "English" and "Contra" styles, so make them
     # first
     my (@main_styles, @other_styles);
-    foreach my $style (@styles) {
-        if ( $style->name =~ /^(CONTRA|ENGLISH)$/ ) {
-            push @main_styles, $style;
-        } else {
-            push @other_styles, $style;
+    my (%series_for_style, %found_styles);
+    foreach my $event (@events) {
+        foreach my $style ($event->styles->all){
+            next unless $event->series;
+            $series_for_style{$style->name}{$event->series->series_id} = $event->series;
+            $found_styles{$style->name} = $style;
         }
+        push @main_styles, $event->styles->all;
+        # if ( List::Util::any( /^(CONTRA|ENGLISH)$/, event->styles->all )) {
+        #     push @main_styles, $event;
+        # } else {
+        #     push @other_styles, $event;
+        # }
     }
-    @styles = (@main_styles, @other_styles);
-    $data->{styles} = \@styles;
+    my @styles = @main_styles;
+    $data->{found_styles} = \%found_styles;
+    $data->{series_for_style} = \%series_for_style;
 
     template('series/all-styles', $data,
         # gets the wrapper from views/layouts/<whatever>
