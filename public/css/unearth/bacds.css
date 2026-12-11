@@ -207,3 +207,21 @@ a.link-target {  /* this should ideally be responsive to the different navbar he
   background-color: #e9ecef !important;
   opacity: 1; /* override Bootstrap's 0.65 opacity on disabled inputs */
 }
+
+.cloud-size-1 {
+  font-size: 75%;
+}
+.cloud-size-2 {
+  font-size: 100%;
+}
+.cloud-size-3 {
+  font-size: 150%;
+}
+.cloud-size-4 {
+  font-size: 150%;
+  font-weight: bold;
+}
+.cloud-size-5 {
+  font-size: 200%;
+  font-weight: bolder;
+}

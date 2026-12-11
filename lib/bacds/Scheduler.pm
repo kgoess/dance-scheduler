@@ -1613,39 +1613,61 @@ get '/series/' => sub {
 
     my $data = {};
 
+    my $start = get_today->subtract(years => 1)->truncate(to=>'day')->stringify;
+
     my $dbh = get_dbh;
     my @events = $dbh->resultset('Event')->search({
         'me.is_deleted' => 0,
-        start_date => { '>=' => '2026-01-01' },
+        start_date => { '>=' => $start },
         'style.style_id' => { '!=' => undef },
         'style.name' => { -not_in => [qw/SPECIAL CAMP WEEKEND/] }
     }, {
         prefetch => [{'event_styles_maps' => 'style'}, 'series'],
         distinct => 'style_id',
-        order_by => ['CASE style.name WHEN "ENGLISH" THEN 1 WHEN "CONTRA" THEN 2 ELSE 3 END','style.name'],
+        order_by => 'style.name',
     })->all;
     #TODO: We need to add the series table into this query, so that the nested
     # for loops in the tt can work
 
     # We want to promote the core "English" and "Contra" styles, so make them
     # first
-    my (@main_styles, @other_styles);
-    my (%series_for_style, %found_styles);
+    my @main_styles;
+    my (%series_for_style, %found_styles, %counts_for_style, %style_names_by_id);
     foreach my $event (@events) {
         foreach my $style ($event->styles->all){
             next unless $event->series;
             $series_for_style{$style->name}{$event->series->series_id} = $event->series;
-            $found_styles{$style->name} = $style;
+            $found_styles{$style->name}{style} = $style;
+            $style_names_by_id{$style->style_id} = $style->name;
         }
-        push @main_styles, $event->styles->all;
-        # if ( List::Util::any( /^(CONTRA|ENGLISH)$/, event->styles->all )) {
-        #     push @main_styles, $event;
-        # } else {
-        #     push @other_styles, $event;
-        # }
     }
-    my @styles = @main_styles;
-    $data->{found_styles} = \%found_styles;
+
+    my @sorted_list = sort({$a->{style}->name cmp $b->{style}->name} values %found_styles);
+
+    my $max_style_count = 1;
+    my @style_cloud = $dbh->resultset('EventStylesMap')->search({
+        'event.is_deleted' => 0,
+        'event.start_date' => { '>=' => $start },
+    }, {
+        join => ['style', 'event'],
+        '+select' => [{count => 'style.style_id', -as => 'style_count'},],
+        '+as' => ['style_count'],
+        group_by => [qw/ style.style_id /],
+    })->all;
+    foreach my $row ( @style_cloud) {
+        my $style_name = $style_names_by_id{$row->style_id};
+        my $style_count = $row->get_column('style_count');
+        $found_styles{$style_name}{count} = $style_count;
+        if ($style_count > $max_style_count) {
+            $max_style_count = $style_count;
+        }
+    }
+
+    foreach my $style (values %found_styles) {
+        $style->{size} = $max_style_count == 1 ? 2 : 1 + int(4 * CORE::log($style->{count}) / CORE::log($max_style_count) + 0.5);
+    }
+
+    $data->{sorted_list} = \@sorted_list;
     $data->{series_for_style} = \%series_for_style;
 
     template('series/all-styles', $data,

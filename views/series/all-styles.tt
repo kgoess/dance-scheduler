@@ -9,12 +9,13 @@ BACDS operates many regularly-scheduled dance series on most evenings, and Sunda
  <a href="<% request.uri_for('/directions/') %>">directions</a> page for an overall area map. 
 
 <div class="row py-3">
-<%- FOR style_name IN found_styles.keys -%>
-  <div class="col-4"><a href="#<% style_name %>"><% style_name %></a></div>
+<%- FOR record IN sorted_list -%>
+  <div class="col-4 cloud-size-<% record.size %>" ><a href="#<% record.style.name %>"><% record.style.name %></a></div>
 <%- END -%>
 </div>
 <div class="row">
-<%- FOR style_name IN found_styles.keys -%>
+<%- FOR record IN sorted_list -%>
+<%- style_name = record.style.name -%>
 <section>
   <h2><a class="link-target" id="<% style_name %>" href="<% request.uri_for('/series/' _ style_name) %>" ><% style_name %></a></h2>
   <%- IF series_for_style.$style_name -%>
