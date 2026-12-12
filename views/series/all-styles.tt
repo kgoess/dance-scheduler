@@ -8,9 +8,9 @@ BACDS operates many regularly-scheduled dance series on most evenings, and Sunda
  See the individual series page for start and end times, prices, and maps, or our
  <a href="<% request.uri_for('/directions/') %>">directions</a> page for an overall area map. 
 
-<div class="row py-3">
+<div class="row py-3 my-3 my-lg-5 tag-cloud">
 <%- FOR record IN sorted_list -%>
-  <div class="col-4 cloud-size-<% record.size %>" ><a href="#<% record.style.name %>"><% record.style.name %></a></div>
+  <div class="cloud-size-<% record.size %>" ><a href="#<% record.style.name %>"><% record.style.name %></a></div>
 <%- END -%>
 </div>
 <div class="row">

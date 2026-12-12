@@ -208,6 +208,38 @@ a.link-target {  /* this should ideally be responsive to the different navbar he
   opacity: 1; /* override Bootstrap's 0.65 opacity on disabled inputs */
 }
 
+
+@media (min-width: 992px){
+  .tag-cloud {
+    margin-left: 3rem;
+    margin-right: 500px;
+  }
+}
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.4rem 1rem;
+  line-height: 1.3;
+}
+.tag-cloud div {
+  white-space: nowrap;
+  width: unset;
+  border-radius: 10px;
+  transition: ease;
+  transition-duration: 0.3s;
+}
+.tag-cloud div:hover {
+  background-color: var(--bs-link-hover-color);
+}
+
+.tag-cloud div:hover a {
+  color: #FFF;
+}
+.tag-cloud div a{
+  text-decoration: none;
+}
 .cloud-size-1 {
   font-size: 75%;
 }
