@@ -246,10 +246,10 @@ sub post_row {
             ? $retrieved_row->synthetic_name
             : '';
         $audit_name ||= $retrieved_row->can('name')
-             ? ' "'.$retrieved_row->name.'"'
+             ? '"'.$retrieved_row->name.'"'
              : '';
 
-        $auditor->message(qq{created $model_name$audit_name});
+        $auditor->message(qq{created $model_name $audit_name});
 
         my $other_tables = $class->_update_relationships($retrieved_row, \%incoming_data, $dbh);
 
