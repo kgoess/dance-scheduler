@@ -6,9 +6,13 @@ Scroll to the bottom of this email for BACDS news
 
 <% INCLUDE "dancefinder/listings-text.tt" %>
 
+Our new membership system is up! See https://bacds.org under "About Us" to check on or renew your membership or become a new member!
+
+
 <% FOREACH entry IN news_text %>
     <%- entry %>
 <% END %>
+
 You are receiving this email because you are a member of the
 bacds-announce mailing list. To unsubscribe click on the link at the
 bottom of this message.
