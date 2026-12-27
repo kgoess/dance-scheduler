@@ -97,6 +97,19 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
+  // Let Popper place the submenus. It keeps them in the window, and a menu that
+  // scrolls would cut them off otherwise. Bootstrap turns it off in a navbar.
+  document.querySelectorAll(".dropend > a").forEach(function (toggle) {
+    $bs.Dropdown.getOrCreateInstance(toggle, {
+      reference: "parent",
+      popperConfig: {
+        strategy: "fixed",
+        // flip them to the left, but not upwards over the navbar
+        modifiers: [{ name: "flip", options: { flipVariations: false } }],
+      },
+    });
+  });
+
   // for hover
   document
     .querySelectorAll(".dropdown-hover, .dropdown-hover-all .dropdown")
