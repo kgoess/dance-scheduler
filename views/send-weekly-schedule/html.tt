@@ -1,5 +1,4 @@
 
-<p>Our new membership system is up! You can <a href="https://bacds.org/dance-scheduler/unearth/member">look up or renew</a> your membership or <a href="https://bacds.civicrm.org/civicrm/contribute/transact?reset=1&id=2">become a new member</a> and help support all this!
 
 <p>
 <b>The BACDS dances <% IF news_html.size() %>and news <% END %>for the week of <% today_str %>:</b>
@@ -8,6 +7,8 @@
 <% IF news_html.size() %>
 <p><em>Scroll to the bottom of this email for BACDS news</em></p>
 <% END %>
+
+<p>Our new membership system is up! You can <a href="https://bacds.org/dance-scheduler/unearth/member">look up or renew</a> your membership or <a href="https://bacds.civicrm.org/civicrm/contribute/transact?reset=1&id=2">become a new member</a> and help support all this!</p>
 
 </p>
 <div>
