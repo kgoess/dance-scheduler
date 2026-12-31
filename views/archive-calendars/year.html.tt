@@ -1,0 +1,32 @@
+<%# This template is wrapped by views/layouts/scheduler-page.tt %>
+
+<link rel="stylesheet" type="text/css" href="<% request.uri_base %>/css/calendar.css" />
+
+<div class="body-and-sidebar">
+    <h1>Events Calendars for <% year %></h1>
+
+    <% month_name = [
+        '',
+        'January',
+        'February',
+        'March',
+        'April',
+        'May',
+        'June',
+        'July',
+        'August',
+        'September',
+        'October',
+        'November',
+        'December',
+    ]
+    %>
+
+    <div class="monthly-calendar-list">
+    <% FOREACH month IN [1 .. 12] %>
+        <div>
+            <a href="/calendars/<% year %>/<% month | format('%02d') %>/"><% month | format('%02d') %>. <% month_name.$month %></a>
+        </div>
+    <% END %>
+    </div>
+</div>
