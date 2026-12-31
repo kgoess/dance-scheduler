@@ -62,26 +62,33 @@ page.
     <%- END -%>
 <%- END -%>
 
+<%- MACRO talent_list(talents) BLOCK -%>
+    <%- FOREACH talent IN talents -%>
+        <%- talent.name | esc %><% IF !loop.last %>, <% END -%>
+    <%- END -%>
+<%- END -%>
+
 <%- MACRO event_callers_and_bands(event) BLOCK -%>
     <%- IF event.callers %>
         <%- FOREACH caller IN event.ordered_callers %>
             <% caller.name | esc %><% IF !loop.last() %>, <% END %>
         <%- END %>
-        <%- IF event.bands || event.talent %> with <% END %>
+ calling<% IF event.bands || event.talent %> with <% END %>
     <%- ELSE %>
         <%- IF event.bands || event.talent %> Music by <% END -%>
     <%- END -%>
-    <%- FOREACH band IN event.ordered_bands -%>
-        <%- maybe_linkit(band.name, band.url) -%>
-        <%- IF loop.last() && event.talent %>: 
-        <%- ELSIF !loop.last %>, 
-        <%- END -%>
+    <%- FOREACH entry IN event.lineup.bands -%>
+        <%- maybe_linkit(entry.band.name, entry.band.url) -%>
+        <%- IF entry.members.size %> (<% talent_list(entry.members) %>)<% END -%>
+        <%- IF !loop.last %>, <% END -%>
     <%- END -%>
 <%- END -%>
 
 <%- MACRO event_talent(event) BLOCK -%>
-    <%- FOREACH talent IN event.ordered_talent -%>
-        <%- talent.name | esc %><% IF !loop.last() %>, <% END -%>
+    <%- lineup = event.lineup -%>
+    <%- IF lineup.others.size -%>
+        <%- IF lineup.bands.size; lineup.grouped ? ', plus ' : ': '; END -%>
+        <%- talent_list(lineup.others) -%>
     <%- END -%>
     <%- IF (event.bands || event.talent) && event.and_friends -%>&#8230;and friends<% END -%>
 <%- END -%>

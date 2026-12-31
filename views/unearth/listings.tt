@@ -16,6 +16,12 @@ page.
   <%- IF url %><a class="quieter-link" href="<% url | esc %>"><% string | esc %></a><% ELSE %><% string | esc %><% END -%>
 <% END %>
 
+<% MACRO talent_list(talents) BLOCK -%>
+  <%- FOREACH talent IN talents -%>
+    <%- maybe_linkit_ssh(talent.name, talent.url) -%><% IF !loop.last %>, <% END -%>
+  <%- END -%>
+<%- END %>
+
 <% MACRO classes_for_event(event) BLOCK;
   #This macro whitelists event.styles for insertion into a css class list
   # It also adds the canceled-event class if event.is_canceled is truthy
@@ -213,19 +219,21 @@ END -%>
           <%- FOREACH caller IN event.ordered_callers -%>
             <%- maybe_linkit_ssh(caller.name, caller.url) -%><% IF !loop.last() %>, <% END %>
           <%- END -%>
-          <%- IF event.bands || event.talent %> with <% END %>
+ calling<% IF event.bands || event.talent %> with <% END %>
         <%- ELSE %>
           <%- IF event.bands || event.talent %>
             Music by
           <% END %>
         <%- END %>
-        <%- FOREACH band IN event.ordered_bands %>
-          <%- maybe_linkit(band.name, band.url) -%><% IF loop.last() && event.talent %>: <% ELSIF !loop.last %>, <% END %>
-        <%- END %>
-        <% IF event.talent %>
-          <%- FOREACH talent IN event.ordered_talent -%>
-            <%- maybe_linkit_ssh(talent.name, talent.url) -%><% IF !loop.last() %>, <% END %>
-          <%- END -%>
+        <%- lineup = event.lineup -%>
+        <%- FOREACH entry IN lineup.bands -%>
+          <%- maybe_linkit(entry.band.name, entry.band.url) -%>
+          <%- IF entry.members.size %> (<% talent_list(entry.members) %>)<% END -%>
+          <%- IF !loop.last %>, <% END -%>
+        <%- END -%>
+        <%- IF lineup.others.size -%>
+          <%- IF lineup.bands.size; lineup.grouped ? ', plus ' : ': '; END -%>
+          <%- talent_list(lineup.others) -%>
         <%- END %>
         <%- IF (event.bands || event.talent) && event.and_friends %>&hellip;and friends<% END %>
         <%- IF !emphasize_name_over_style && event.name %>
