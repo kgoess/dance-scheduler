@@ -171,6 +171,29 @@
   }
 }
 
+/* Let the menus scroll when they don't fit in the window. The 6rem are for the
+ * bars above them. */
+@media (min-width: 1200px) {
+  .navbar-nav .dropdown-menu {
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+  }
+}
+/* Bootstrap's .navbar-nav-scroll does the same in the collapsed navbar. This
+ * keeps it from cutting off the focus ring. */
+.navbar-nav-scroll {
+  padding: 0.25rem;
+  margin: -0.25rem;
+}
+/* In the collapsed navbar the submenus open inside the menu, not where Popper
+ * puts them. */
+@media (max-width: 1199.98px) {
+  .navbar-nav .dropend .dropdown-menu {
+    position: static !important;
+    transform: none !important;
+  }
+}
+
 a.quieter-link:link,
 a.quieter-link:visited {
   color: #114289;
