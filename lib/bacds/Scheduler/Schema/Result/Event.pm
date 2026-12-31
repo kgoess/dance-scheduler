@@ -459,6 +459,53 @@ foreach my $rel (
     };
 }
 
+=head2 lineup
+
+The event's bands and talent, arranged for the public listings. Returns
+
+    {
+        bands   => [ { band => $band, members => [ $talent, ... ] }, ... ],
+        others  => [ $talent, ... ],
+        grouped => 1, # or 0
+    }
+
+When there are several bands, each one's C<members> are the talent booked for
+this event who belong to that band (someone who's in two of the bands is
+listed in both), and C<others> are the talent who aren't in any of them.
+Regular members who aren't booked for this event aren't included.
+
+With one band or none, or if none of the talent belongs to any of the bands,
+there's nothing to sort out, so C<grouped> is 0, every C<members> is empty,
+and all the talent is in C<others>.
+
+Makes no queries if the event came from search_events in
+bacds::Scheduler::Model::DanceFinder, see above.
+
+=cut
+
+sub lineup {
+    my ($self) = @_;
+
+    my @bands  = map +{ band => $_, members => [] }, $self->ordered_bands;
+    my @talent = $self->ordered_talent;
+
+    my %is_grouped; # by talent_id
+    if (@bands > 1) {
+        foreach my $entry (@bands) {
+            my %in_band = map { $_->talent_id => 1 } $entry->{band}->band_memberships;
+            my @members = grep $in_band{$_->talent_id}, @talent;
+            $entry->{members} = \@members;
+            $is_grouped{$_->talent_id} = 1 for @members;
+        }
+    }
+
+    return {
+        bands   => \@bands,
+        others  => [ grep !$is_grouped{$_->talent_id}, @talent ],
+        grouped => %is_grouped ? 1 : 0,
+    };
+}
+
 sub get_fields_for_programmer_row {
     my ($self) = @_;
     return {

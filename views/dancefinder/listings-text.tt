@@ -26,6 +26,12 @@ This is used by the send-weekly-schedule cron job
     <%- END -%>
 <%- END -%>
 
+<%- MACRO talent_list(talents) BLOCK -%>
+    <%- FOREACH talent IN talents -%>
+        <%- talent.name %><% IF !loop.last %>, <% END -%>
+    <%- END -%>
+<%- END -%>
+
 <%- MACRO event_callers_and_bands(event) BLOCK -%>
     <%- output = "" -%>
     <%- IF event.callers;
@@ -34,25 +40,29 @@ This is used by the send-weekly-schedule cron job
             IF !loop.last();
                 output = output _ ", ";
             END;
-        END -%>
-        <%- IF event.bands || event.talent; output = output _ " with "; END -%>
+        END;
+        output = output _ " calling";
+        IF event.bands || event.talent; output = output _ " with "; END -%>
     <%- ELSE %>
         <%- IF event.bands || event.talent; output = output _ "Music by "; END -%>
     <%- END -%>
-    <%- FOREACH band IN event.ordered_bands;
-        output = output _ band.name;
-        IF loop.last() && event.talent; 
-            output = output _ ": ";
-        ELSIF !loop.last;
-            output = output _ ", "; 
+    <%- FOREACH entry IN event.lineup.bands;
+        output = output _ entry.band.name;
+        IF entry.members.size;
+            output = output _ " (" _ talent_list(entry.members) _ ")";
+        END;
+        IF !loop.last;
+            output = output _ ", ";
         END;
     END -%>
     <%- IF output %><% "\n" _ output %><% END -%>
 <%- END -%>
 
 <%- MACRO event_talent(event) BLOCK -%>
-    <%- FOREACH talent IN event.ordered_talent -%>
-        <%- talent.name %><% IF !loop.last() %>, <% END -%>
+    <%- lineup = event.lineup -%>
+    <%- IF lineup.others.size -%>
+        <%- IF lineup.bands.size; lineup.grouped ? ', plus ' : ': '; END -%>
+        <%- talent_list(lineup.others) -%>
     <%- END -%>
     <%- IF (event.bands || event.talent) && event.and_friends -%> and friends<% END -%>
 <%- END -%>
