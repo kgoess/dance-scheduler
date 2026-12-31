@@ -75,7 +75,7 @@ END %>
   >
     <div class="polaroid-frame">
       <div class="event-inner-image-container">
-        <img class="event-inner-image" src="<% entity.photo_url | esc %>">
+        <img class="event-inner-image" src="<% entity.photo_url | esc %>" alt="<% entity.name || entity.full_name %>">
       </div>
       <div class="polaroid-caption"><% entity.name || entity.full_name | esc %></div>
     </div>
