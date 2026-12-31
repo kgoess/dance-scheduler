@@ -1,32 +1,27 @@
 /*
 ** CSS for calendars
 */
-.calendar, .calendar_title {
-	font-size:					36px;
-	font-family:					monospace;
-}
-
 table {
 	margin-left:					auto;
 	margin-right:					auto;
 }
 
 table tr th.calendar {
-	font-size:					36px;
-	text-align:					center;
+	font-size:					18px;
+	text-align:					left;
 	padding:					0.5em;
 	cell-padding:					0.5em;
 }
 
 table tr th.calendar_title {
-	font-size:					48px;
+	font-size:					24px;
 	text-align:					left;
 	padding:					0.5em;
 }
 
 table tr td.calendar {
-	font-size:					36px;
-	text-align:					right;
+	font-size:					18px;
+	text-align:					left;
 	padding:					0.5em;
 }
 
@@ -127,3 +122,6 @@ table tr th.caltitle {
     background-color: oldlace;
 }
 
+.archive-schedule-of-events-row a {
+    scroll-margin-top: 4rem; /* so the navbar doesn't cover it */
+}
