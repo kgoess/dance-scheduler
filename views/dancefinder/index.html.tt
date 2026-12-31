@@ -1,4 +1,4 @@
-<%# This template is wrapped by views/layouts/scheduler-page.tt %>
+<%# This template is wrapped by views/layouts/unearth-page-wrapper.tt %>
   <div class="body-and-sidebar dancefinder text-center">
     <a name="top"></a>
     <h1>Find a dance near you!</h1>

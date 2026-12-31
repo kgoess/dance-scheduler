@@ -1,4 +1,4 @@
-<%# Wrapped by views/layouts/scheduler-page.tt (via unearth-page-wrapper layout) %>
+<%# This template is wrapped by views/layouts/unearth-page-wrapper.tt %>
 <div class="body-and-sidebar">
   <a name="top"></a>
   <div style="max-width: 640px; margin: 0 auto;">

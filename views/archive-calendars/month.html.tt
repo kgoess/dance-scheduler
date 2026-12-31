@@ -1,4 +1,4 @@
-<%# This template is wrapped by views/layouts/scheduler-page.tt %>
+<%# This template is wrapped by views/layouts/unearth-page-wrapper.tt %>
 
 <%#- note these are "OldEvent"s, not a DBIx event, see bacds/Scheduler/Model/Calendar.pm -%>
 <%- MACRO class_for_non_bacds(event) BLOCK -%>

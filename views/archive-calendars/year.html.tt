@@ -1,4 +1,4 @@
-<%# This template is wrapped by views/layouts/scheduler-page.tt %>
+<%# This template is wrapped by views/layouts/unearth-page-wrapper.tt %>
 
 <link rel="stylesheet" type="text/css" href="<% request.uri_base %>/css/calendar.css" />
 
